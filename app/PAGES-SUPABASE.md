@@ -44,7 +44,7 @@ Gere um convite de administrador direto no banco (SQL Editor do Supabase), troca
 with n as (select replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '') c),
 i as (insert into public.cartinhas_convite (matricula, admin, code_hash, expira_em)
       select 'MATRICULA', true, public.cartinhas_hash(c), now() + interval '48 hours' from n returning 1)
-select 'https://eldestinos.github.io/cartinhas-app/convite#' || c as link from n, i;
+select 'https://eldestinos.github.io/cartinhas-app/senha-nova#' || c as link from n, i;
 ```
 
 ## Limites conhecidos
