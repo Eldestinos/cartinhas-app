@@ -113,6 +113,11 @@ button[disabled]{opacity:.55;cursor:default}
   border-radius:14px;padding:12px 16px;font-size:14px}
 .faixa p{margin:0;flex:1 1 200px}
 .so-direto{display:none}.direto .so-direto{display:block}.direto .so-email{display:none}
+.versao{display:block;min-height:0;padding:0;border:0;background:none;color:inherit;opacity:.8;font:500 12px var(--sans);text-decoration:underline;cursor:pointer}
+.rodape .versao{margin:0 auto 4px;min-height:44px;padding:0 12px}
+.sobre{position:fixed;inset:0;z-index:50;background:#0008;display:grid;place-items:center;padding:16px}
+.sobre .caixa{background:var(--bg);color:var(--ink);border-radius:14px;padding:18px;max-width:420px;width:100%;max-height:80vh;overflow:auto;display:grid;gap:10px}
+.sobre h3{margin:6px 0 4px}.sobre ul{margin:0;padding-left:20px}.sobre li{margin-bottom:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 @media (min-width:620px){.dias{grid-template-columns:1fr 1fr}}
@@ -122,7 +127,17 @@ button[disabled]{opacity:.55;cursor:default}
 
 <div class="sinal" id="sinal" role="status" hidden>Sem conexão. O que você editar fica guardado neste aparelho e vai para o servidor quando o sinal voltar.</div>
 <div class="faixa" id="novaVersao" role="status" hidden style="margin:12px 16px">
-  <p>Há uma versão nova do Cartinhas.</p><button class="pri" type="button" id="btnAtualizar">Atualizar agora</button>
+  <p>Nova versão disponível</p><button class="pri" type="button" id="btnAtualizar">Atualizar</button>
+  <button class="leve" type="button" id="btnFechaAviso" aria-label="Fechar aviso">✕</button>
+</div>
+
+<!-- O QUE MUDOU -->
+<div class="sobre" id="oQueMudou" role="dialog" aria-modal="true" aria-labelledby="tituloMudou" hidden>
+  <div class="caixa">
+    <h2 id="tituloMudou">O que mudou no Cartinhas</h2>
+    <div id="listaMudou"></div>
+    <button class="pri" type="button" id="btnEntendi">Entendi</button>
+  </div>
 </div>
 
 <!-- ABRINDO e ERRO ao abrir -->
@@ -137,7 +152,7 @@ button[disabled]{opacity:.55;cursor:default}
 
 <header class="topo" id="topo" hidden>
   <img src="logo.svg" alt="">
-  <h1>Cartinhas<span class="quem" id="quem"></span></h1>
+  <h1>Cartinhas<button type="button" class="versao" id="btnVersao" title="Toque para ver o que mudou"></button><span class="quem" id="quem"></span></h1>
   <button class="icone" id="btnUsuarios" hidden>Usuários</button>
   <button class="icone" id="btnSair">Sair</button>
 </header>
@@ -288,6 +303,7 @@ button[disabled]{opacity:.55;cursor:default}
 <div class="fila" id="fila"></div>
 <footer class="rodape" id="rodape" hidden>
   Ferramenta de apoio, não oficial. O registro que vale é o do SRP.<br>
+  <button type="button" class="versao" id="btnVersaoRodape" title="Toque para ver o que mudou"></button>
   <span id="versao" class="mut"></span>
 </footer>
 

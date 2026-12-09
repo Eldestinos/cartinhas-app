@@ -8,6 +8,7 @@ import * as R from './regras.mjs';
 import { horaDeSaida, parseAlvo } from './calculo.mjs';
 import { criaFila } from './fila.mjs';
 import { api, DIRETO } from './backend.mjs';
+import { MUDANCAS, chaveDaMudanca, VERSAO_APP } from './novidades.mjs';
 
 /* Endereço-base da página: '' no servidor próprio, '/Cartinhas' no GitHub Pages. */
 const BASE = new URL('.', document.baseURI).pathname.replace(/\/$/, '');
@@ -729,6 +730,7 @@ async function comeca(silencioso) {
   } catch (_) {}
   if (!$('cJ').value) $('btnHoje').click();
   envia();
+  aposAbrir();
   const atalho = new URLSearchParams(location.search).get('atalho');   // atalhos do ícone (manifesto)
   const alvo = atalho && $({ calculo: 'calculo', importar: 'importar' }[atalho] || '_');
   if (alvo) alvo.scrollIntoView({ block: 'start' });
@@ -743,7 +745,67 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   // o SW novo assume sozinho; a pessoa escolhe quando recarregar, para não perder o que digitava
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (tinha) $('novaVersao').hidden = false; });
 }
-$('btnAtualizar').addEventListener('click', () => location.reload());
+
+/* ---------- versão e "O que mudou" ---------- */
+
+const CH_VISTA = 'cartinhas.app.vista';
+const lerVista = () => { try { return localStorage.getItem(CH_VISTA) || ''; } catch (_) { return ''; } };
+
+for (const id of ['btnVersao', 'btnVersaoRodape']) {
+  $(id).textContent = 'Versão ' + VERSAO_APP;
+  $(id).addEventListener('click', () => abreMudou(true));
+}
+
+/* todas=true: aberta pelo toque na versão; mostra as últimas, mesmo as já vistas. */
+function abreMudou(todas) {
+  const vista = lerVista();
+  const itens = MUDANCAS.slice(0, 5).map((m, i) => ({ ...m, chave: chaveDaMudanca(i) })).filter((m) => todas || m.chave > vista);
+  if (!itens.length) return;
+  $('listaMudou').innerHTML = [...new Set(itens.map((m) => m.data))].map((d) =>
+    `<section><h3>${esc(d.split('-').reverse().join('/'))}</h3><ul>` +
+    itens.filter((m) => m.data === d).flatMap((m) => m.itens).map((t) => `<li>${esc(t)}</li>`).join('') +
+    '</ul></section>').join('');
+  $('oQueMudou').hidden = false;
+  $('btnEntendi').focus({ preventScroll: true });
+}
+$('btnEntendi').addEventListener('click', () => {
+  try { localStorage.setItem(CH_VISTA, chaveDaMudanca(0)); } catch (_) {}
+  $('oQueMudou').hidden = true;
+});
+
+/* Ao abrir: quem acabou de tocar em Atualizar vê o que mudou. Quem abre pela primeira vez neste
+   aparelho não vê nada: só fica anotado que já está na versão de cima. */
+function aposAbrir() {
+  if (!lerVista()) { try { localStorage.setItem(CH_VISTA, chaveDaMudanca(0)); } catch (_) {} return; }
+  abreMudou(false);
+}
+
+/* Depois de uma publicação o app aberto continua com o código antigo: confere versao.json a cada
+   5 minutos e ao voltar para o app. Só avisa; nunca atualiza sozinho (a pessoa perderia o que digitava). */
+async function conferiVersao() {
+  try {
+    const r = await fetch('versao.json', { cache: 'no-store' });
+    if (!r.ok) return;
+    const { versao } = await r.json();
+    if (versao && versao !== VERSAO_APP) $('novaVersao').hidden = false;
+  } catch (_) { /* sem sinal: confere na próxima */ }
+}
+setInterval(conferiVersao, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) conferiVersao(); });
+conferiVersao();
+
+/* Atualizar de verdade: o service worker guarda a casca no aparelho, e recarregar simples ainda abriria a velha. */
+$('btnAtualizar').addEventListener('click', async () => {
+  $('btnAtualizar').disabled = true;
+  $('btnAtualizar').textContent = 'Atualizando…';
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (reg) await reg.update();
+    for (const k of await caches.keys()) await caches.delete(k);
+  } catch (_) {}
+  location.reload();
+});
+$('btnFechaAviso').addEventListener('click', () => { $('novaVersao').hidden = true; });
 
 /* ---------- instalar no celular ---------- */
 
@@ -783,7 +845,7 @@ pintaSinal();
 $('btnTentar').addEventListener('click', () => { mostra('telaCarrega'); rota(); });
 
 api('GET', '/api/saude').then((r) => {
-  $('versao').textContent = r.ok ? `versão ${r.dado.versao} · ${r.dado.vagas.ativas} de ${r.dado.vagas.total} vagas em uso` : '';
+  $('versao').textContent = r.ok ? `${r.dado.vagas.ativas} de ${r.dado.vagas.total} vagas em uso` : '';
 });
 
 rota();
