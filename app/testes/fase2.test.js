@@ -310,7 +310,7 @@ caso('PWA', 'A montagem do GitHub Pages sai relativa, com Supabase e sem placeho
     const sw = /const ARQUIVOS = \[([\s\S]*?)\]/.exec(ler('sw.js'))[1];
     const m = JSON.parse(ler('manifest.webmanifest'));
     const be = ler('backend.mjs');
-    const ok = !/'\//.test(sw) && /<base href="\/Cartinhas\/">/.test(ler('index.html')) &&
+    const ok = !/'\//.test(sw) && ler('index.html').includes('<base href="' + require('../pages/config.json').caminho + '">') &&
       /connect-src 'self' https:\/\/[a-z0-9]+\.supabase\.co/.test(ler('index.html')) &&
       m.start_url === './' && m.scope === './' && !/__SUPABASE/.test(be) && /DIRETO = true/.test(be) &&
       fs.existsSync(path.join(out, '404.html')) && !/service_role/i.test(be);
