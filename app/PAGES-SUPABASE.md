@@ -9,8 +9,8 @@ de edições sem sinal, o leitor de PDF no aparelho e as regras de cálculo (as 
 
 | Peça | Onde |
 | --- | --- |
-| Página | GitHub Pages, ramo `gh-pages` do repositório (`https://eldestinos.github.io/Cartinhas/`) |
-| Banco, acesso por linha (RLS) e regras de gravação | Supabase, projeto `remembers`, tabelas `cartinhas_*` — `supabase/migracao.sql` |
+| Página | GitHub Pages, ramo `gh-pages` do repositório (`https://eldestinos.github.io/cartinhas-app/`) |
+| Banco, acesso por linha (RLS) e regras de gravação | Supabase, projeto próprio `Cartinhas`, tabelas `cartinhas_*` — `supabase/migracao.sql` |
 | Criar conta por convite e trocar senha | Função de borda `cartinhas-acesso` — `supabase/cartinhas-acesso.ts` |
 | Fonte de dados da tela | `pages/backend.mjs` (troca o `web/backend.mjs` na montagem) |
 
@@ -44,7 +44,7 @@ Gere um convite de administrador direto no banco (SQL Editor do Supabase), troca
 with n as (select replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '') c),
 i as (insert into public.cartinhas_convite (matricula, admin, code_hash, expira_em)
       select 'MATRICULA', true, public.cartinhas_hash(c), now() + interval '48 hours' from n returning 1)
-select 'https://eldestinos.github.io/Cartinhas/convite#' || c as link from n, i;
+select 'https://eldestinos.github.io/cartinhas-app/convite#' || c as link from n, i;
 ```
 
 ## Limites conhecidos
