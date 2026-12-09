@@ -8,7 +8,7 @@ Tudo em português do Brasil: telas, avisos, commits, comentários e documentaç
   `app/montar-regras.cjs` gera `app/web/regras.mjs` a partir do `index.html`: não duplique as regras.
 - Testes: `node app/testes/todos.js` (precisa passar inteiro antes de publicar).
 
-## Versão e "O que mudou" (o mesmo processo do Mundi e do Remembers)
+## Versão e "O que mudou"
 
 O aplicativo mostra "Versão AAAA.MM.DD.N" ao lado do nome (N = quantas entradas de novidade há no dia
 da entrada de cima). Quando sai versão nova, o app aberto avisa "Nova versão disponível" com o botão
