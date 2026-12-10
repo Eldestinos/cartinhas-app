@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffcc00" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#6e6232" media="(prefers-color-scheme: dark)">
+<script src="tema.js"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -32,6 +33,11 @@
   --fs:light-dark(#eef6e0,#243021);--fe:light-dark(#e6f3f7,#1e323a);--fr:light-dark(#fbeef4,#33262c);
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
+:root[data-tema=claro]{color-scheme:light}
+:root[data-tema=escuro]{color-scheme:dark}
+.tema{display:flex;justify-content:center;gap:6px;margin:10px 0}
+.tema button{min-height:44px;padding:0 14px;font-size:14px;border-color:var(--line);color:var(--ink);background:transparent}
+.tema button[aria-pressed=true]{background:var(--bb);border-color:var(--y);color:#fff}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
@@ -305,6 +311,11 @@ button[disabled]{opacity:.55;cursor:default}
   Ferramenta de apoio, não oficial. O registro que vale é o do SRP.<br>
   <button type="button" class="versao" id="btnVersaoRodape" title="Toque para ver o que mudou"></button>
   <span id="versao" class="mut"></span>
+  <div class="tema" role="group" aria-label="Tema">
+    <button type="button" data-escolhe-tema="auto" aria-pressed="true">Automático</button>
+    <button type="button" data-escolhe-tema="claro" aria-pressed="false">Claro</button>
+    <button type="button" data-escolhe-tema="escuro" aria-pressed="false">Escuro</button>
+  </div>
 </footer>
 
 <script type="module" src="app.mjs"></script>

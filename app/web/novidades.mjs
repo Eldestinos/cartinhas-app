@@ -7,6 +7,10 @@
 export const MUDANCAS = [
   {
     data: '2026-12-10',
+    itens: ['Agora dá para escolher o tema: Automático, Claro ou Escuro. Os botões ficam no fim da tela, e a escolha fica guardada no aparelho.'],
+  },
+  {
+    data: '2026-12-10',
     itens: ['Corrigido: em alguns links de convite, ao salvar a senha aparecia “Esse link não vale mais”.'],
   },
   {
