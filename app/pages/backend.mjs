@@ -150,7 +150,10 @@ export async function api(metodo, caminho, corpo) {
   }
 
   if (caminho === '/api/senha-nova' && metodo === 'POST') {
-    const r = await acesso({ acao: 'senha', codigo: corpo.token, senha: corpo.senha });
+    // o mesmo endereço atende um código de convite: aí a conta é criada, em vez de trocar a senha
+    const v = await acesso({ acao: 'validar', codigo: corpo.token });
+    const convite = v.ok && v.dado.tipo === 'convite';
+    const r = await acesso({ acao: convite ? 'aceitar' : 'senha', codigo: corpo.token, matricula: convite ? v.dado.matricula : undefined, senha: corpo.senha });
     return r.ok ? { status: 200, ok: true, dado: { pronto: true, matricula: r.dado.matricula } } : { ...r, dado: { recado: r.dado.recado || 'Esse link não vale mais.' } };
   }
 

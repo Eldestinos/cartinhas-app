@@ -6,6 +6,10 @@
 
 export const MUDANCAS = [
   {
+    data: '2026-12-10',
+    itens: ['Corrigido: em alguns links de convite, ao salvar a senha aparecia “Esse link não vale mais”.'],
+  },
+  {
     data: '2026-12-09',
     itens: [
       'A versão do aplicativo aparece ao lado do nome. Quando sai uma versão nova, surge o aviso “Nova versão disponível” com o botão Atualizar, e depois você vê aqui o que mudou.',
